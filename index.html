@@ -51,7 +51,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <!-- HEADER -->
 <style>
 header{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--pad);transition:transform .5s var(--ease),background .4s}
-header.solid{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+header.solid{background:var(--bg)}
 header.hide{transform:translateY(-100%)}
 header .logo{display:flex;align-items:center;gap:12px;font-weight:500;font-size:15px}
 header .logo img{width:44px;height:44px;border-radius:50%;object-fit:cover}
@@ -72,7 +72,7 @@ header .clock{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums
 <style>
 #top{position:relative;height:clamp(520px,92svh,1000px);margin-top:80px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
 #top .bg{position:absolute;inset:0;overflow:hidden}
-#top .bg img{width:100%;height:115%;object-fit:cover;object-position:50% 40%;will-change:transform}
+#top .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 #top .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,28,40,.45),rgba(30,28,40,0) 45%)}
 .hello{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:2;font-weight:600;font-size:clamp(90px,19vw,340px);line-height:.8;letter-spacing:-.035em;text-align:center;white-space:nowrap;margin:0}
 .hello .ch{display:inline-block;overflow:hidden;padding-bottom:.08em;vertical-align:top}
@@ -402,7 +402,7 @@ if(!window.gsap||reduce){
   tl.to('#loader .in',{opacity:0,y:-10,duration:.5,ease:'power2.in'},'+=.15')
     .to('#loader',{yPercent:-100,duration:1.1,ease:'expo.inOut'})
     .set('#loader',{display:'none'})
-    .to('#heroimg',{opacity:1,filter:'blur(0px)',duration:2,ease:'power2.out'},'-=.5')
+    .to('#heroimg',{opacity:1,filter:'blur(0px)',duration:2,ease:'power2.out',clearProps:'filter'},'-=.5')
     .to('.hello .ch>span',{yPercent:0,duration:1.4,stagger:.06},'-=1.1')
     .to('.hero-foot > *',{y:0,opacity:1,duration:1,stagger:.08},'-=1.1')
     .to('header',{y:0,opacity:1,duration:1},'<')
@@ -410,12 +410,11 @@ if(!window.gsap||reduce){
  });
 
  /* hero parallax on scroll */
- gsap.to('#heroimg',{yPercent:12,ease:'none',scrollTrigger:{trigger:'#top',start:'top top',end:'bottom top',scrub:true}});
 
  /* marquee driven by scroll velocity */
  const tr=$('#mq');let mx2=0,dir=-1,boost=0;
  ScrollTrigger.create({onUpdate:s=>{boost=Math.min(Math.abs(s.getVelocity())/120,mob?4:14);dir=s.direction>0?-1:1}});
- gsap.ticker.add(()=>{mx2+=dir*(0.7+boost);boost*=.92;const w=tr.scrollWidth/2;if(mx2<=-w)mx2+=w;if(mx2>0)mx2-=w;gsap.set(tr,{x:mx2,skewX:mob?0:dir*-boost*.5})});
+ gsap.ticker.add(()=>{mx2+=dir*(0.7+boost);boost*=.92;const w=tr.scrollWidth/2;if(mx2<=-w)mx2+=w;if(mx2>0)mx2-=w;gsap.set(tr,{x:mx2,skewX:mob?0:dir*-boost*.5,force3D:true})});
 
  /* statement word reveal */
  const ws=$$('.w');
