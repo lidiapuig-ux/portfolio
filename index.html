@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lidia Puig — Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of a graphic designer working on visual narrative, editorial design and memory. Visitors scroll through an animated hero, a grid of selected projects that open as case studies, an about section, a CV and contact details. White, airy layout set in Montserrat with slate grey type, smooth scrolling, image reveals and a scrolling marquee, in the spirit of a Readymag or studio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141418);--ink:light-dark(#4b4d63,#e7e7ee);--soft:light-dark(#8e8fa0,#9c9cab);--line:light-dark(#e4e4ea,#2b2b33);--tint:light-dark(#f4f3f1,#1d1d23);--pad:clamp(18px,3vw,44px);--ease:cubic-bezier(.65,0,.35,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Montserrat,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+.wrap{padding-inline:var(--pad)}
+.label{font-size:13px;font-weight:400;color:var(--soft);letter-spacing:.02em}
+.line{overflow:hidden;display:block}.rv{display:block}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<style>
+#loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center}
+#loader .in{display:flex;flex-direction:column;align-items:center;gap:22px}
+#loader img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+#loader .bar{width:160px;height:1px;background:var(--line);position:relative;overflow:hidden}
+#loader .bar i{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+#loader .n{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.no-js #loader,.no-anim #loader{display:none}
+</style>
+<div id="loader" aria-hidden="true"><div class="in"><img src="img/logo.jpg" alt=""><div class="bar"><i id="lbar"></i></div><div class="n" id="lnum">0%</div></div></div>
+
+<!-- CURSOR -->
+<style>
+#cur{position:fixed;left:0;top:0;z-index:90;pointer-events:none;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink);display:grid;place-items:center;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .35s;opacity:0}
+#cur span{font-size:10px;font-weight:500;color:var(--bg);opacity:0;transition:opacity .2s}
+#cur.big{width:46px;height:46px;margin:-23px 0 0 -23px}
+#cur.big span{opacity:1}
+@media (hover:none){#cur{display:none}}
+</style>
+<div id="cur"><span>View</span></div>
+
+<!-- HEADER -->
+<style>
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--pad);transition:transform .5s var(--ease),background .4s}
+header.solid{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+header.hide{transform:translateY(-100%)}
+header .logo{display:flex;align-items:center;gap:12px;font-weight:500;font-size:15px}
+header .logo img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+header nav{display:flex;gap:clamp(16px,3vw,48px);font-size:14px;font-weight:400;text-transform:uppercase;letter-spacing:.04em}
+header nav a{position:relative;padding:12px 0}
+header nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+header nav a:hover::after,header nav a.on::after{transform:scaleX(1);transform-origin:left}
+header .clock{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+@media(max-width:760px){header .clock,header .logo b{display:none}header nav{gap:18px;font-size:12px}}
+</style>
+<header id="hdr">
+  <a class="logo" href="#top" aria-label="Lidia Puig, home"><img src="img/logo.jpg" alt=""><b>Lidia Puig</b></a>
+  <nav><a href="#work">Work</a><a href="#about">About</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
+  <span class="clock" id="clock">Barcelona</span>
+</header>
+
+<!-- HERO -->
+<style>
+#top{position:relative;height:clamp(520px,92svh,1000px);margin-top:80px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+#top .bg{position:absolute;inset:0;overflow:hidden}
+#top .bg img{width:100%;height:115%;object-fit:cover;object-position:50% 40%;will-change:transform}
+#top .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,28,40,.45),rgba(30,28,40,0) 45%)}
+.hello{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:2;font-weight:600;font-size:clamp(90px,19vw,340px);line-height:.8;letter-spacing:-.035em;text-align:center;white-space:nowrap;margin:0}
+.hello .ch{display:inline-block;overflow:hidden;padding-bottom:.08em;vertical-align:top}
+.hello .ch>span{display:inline-block}
+.hero-foot{position:relative;z-index:2;padding:0 var(--pad) clamp(24px,4vh,44px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.hero-foot .k{font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.hero-foot .s{font-size:15px;max-width:44ch}
+.scroll-cue{display:inline-flex;align-items:center;gap:10px;font-size:13px}
+.scroll-cue i{width:1px;height:34px;background:rgba(255,255,255,.35);position:relative;overflow:hidden}
+.scroll-cue i::after{content:"";position:absolute;inset:0;background:#fff;animation:drip 2s var(--ease) infinite}
+@keyframes drip{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+@media(max-width:760px){#top{height:78svh;margin-top:72px}#top .bg img{object-position:30% 50%}.scroll-cue{display:none}}
+</style>
+<section id="top">
+  <div class="bg"><img src="img/hero.jpg" alt="Vestigis, hand-bound book spine" id="heroimg"></div>
+  <h1 class="hello" aria-label="hello!" id="hello">hello!</h1>
+  <div class="hero-foot">
+    <div><p class="k">Graphic design &amp; visual narrative</p><p class="s">I use design to talk about memory, identity and what stays invisible.</p></div>
+    <a class="scroll-cue" href="#work"><i></i>Selected work 2024 — 2026</a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<style>
+.marquee{overflow:hidden;border-bottom:1px solid var(--line);padding:20px 0;white-space:nowrap}
+.marquee .track{display:inline-flex;will-change:transform}
+.marquee span{font-size:clamp(14px,1.3vw,18px);font-weight:300;text-transform:uppercase;letter-spacing:.03em;padding-right:1.4em;color:var(--soft)}
+.marquee span b{font-weight:500}
+</style>
+<div class="marquee" aria-label="Design as a form of listening"><div class="track" id="mq"></div></div>
+
+<!-- STATEMENT -->
+<style>
+.statement{padding:clamp(70px,12vh,130px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:30px}
+.statement p.txt{font-size:clamp(19px,1.8vw,26px);line-height:1.45;font-weight:300;max-width:40ch}
+.statement .w{opacity:.14;transition:opacity .2s}
+@media(max-width:760px){.statement{grid-template-columns:1fr}}
+</style>
+<section class="statement wrap">
+  <p class="label">Approach</p>
+  <p class="txt" id="stmt">My work often begins with observation: an image, a conversation, a detail or a question that stays with me. I work with sensitivity, curiosity and a strong interest in the human side of design.</p>
+</section>
+
+<!-- FEATURED -->
+<style>
+.feat{padding-bottom:clamp(80px,14vh,160px)}
+.feat-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+.feat-head h2{font-size:clamp(22px,2.2vw,32px);font-weight:500;line-height:1.2;letter-spacing:-.01em;max-width:24ch}
+.feat-media{position:relative;overflow:hidden;aspect-ratio:16/8;background:var(--tint);cursor:pointer}
+.feat-media img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:opacity .5s}
+.feat-media:hover img{opacity:.75}
+.feat-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.feat-meta p:last-child{font-size:15px}
+.feat-meta b{display:block;font-weight:500;font-size:15px}
+@media(max-width:760px){.feat-meta{grid-template-columns:1fr 1fr}.feat-media{aspect-ratio:4/3}}
+</style>
+<section class="feat wrap" id="featured">
+  <div class="feat-head">
+    <h2><span class="line"><span class="rv">Editorial design for</span></span><span class="line"><span class="rv">the representation of</span></span><span class="line"><span class="rv">memory after loss</span></span></h2>
+    <p class="label">Featured — Final Degree Project</p>
+  </div>
+  <div class="feat-media" data-open="vestigis" data-cursor><img src="img/vestigis-2.jpg" alt="Vestigis, open spread: Allò que recordem" id="featimg"></div>
+  <div class="feat-meta">
+    <p><span class="label">Project</span><b>Vestigis</b></p>
+    <p><span class="label">Year</span><b>2026</b></p>
+    <p><span class="label">Grade</span><b>9 / 10</b></p>
+    <p><span class="label">Exhibited</span><b>Sense Títol, Facultat de Belles Arts</b></p>
+  </div>
+</section>
+
+<!-- WORK GRID -->
+<style>
+#work{padding-bottom:clamp(80px,14vh,160px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:end;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:clamp(40px,7vh,80px)}
+.sec-head h2{font-size:clamp(24px,2.3vw,32px);font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.sec-head h2 sup{font-size:.45em;font-weight:400;color:var(--soft);vertical-align:top;margin-left:.3em;letter-spacing:0}
+.sec-head p{color:var(--soft);max-width:44ch;justify-self:end;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,36px);row-gap:clamp(50px,9vh,110px)}
+.card{cursor:pointer}
+.card .m{position:relative;overflow:hidden;background:var(--tint);aspect-ratio:var(--ar,4/3)}
+.card .m img{width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.card:hover .m img{opacity:.75}
+.card .cap{display:flex;justify-content:space-between;gap:16px;margin-top:16px}
+.card h3{font-size:16px;font-weight:500;line-height:1.25}
+.card .d{font-size:14px;color:var(--soft);margin-top:4px;max-width:46ch}
+.card .y{font-size:13px;color:var(--soft);white-space:nowrap}
+.card .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:12px;font-weight:400;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--soft)}
+.s7{grid-column:span 7}.s5{grid-column:span 5}.s6{grid-column:span 6}.o1{grid-column:2/span 5}.push{margin-top:clamp(0px,14vh,160px)}
+@media(max-width:760px){.sec-head{grid-template-columns:1fr}.sec-head p{justify-self:start}.grid>*{grid-column:1/-1!important;margin-top:0!important}}
+</style>
+<section id="work" class="wrap">
+  <div class="sec-head">
+    <h2>Selected projects<sup id="count"></sup></h2>
+    <p>A collection of graphic design, print and AI-driven visual narratives exploring culture, memory and everyday life.</p>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- ABOUT -->
+<style>
+#about{padding-block:clamp(90px,15vh,170px);background:var(--tint)}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,6vw,100px);align-items:center}
+.about .ph{overflow:hidden;aspect-ratio:4/5;position:relative}
+.about .ph img{width:100%;height:115%;object-fit:cover;object-position:50% 20%}
+.about h2{font-size:clamp(28px,3vw,42px);font-weight:400;letter-spacing:-.015em;line-height:1.1;margin:12px 0 22px}
+.about .lead{font-size:clamp(17px,1.4vw,20px);font-weight:400;line-height:1.45;max-width:30ch;margin-bottom:28px}
+.about .body{max-width:56ch;color:var(--ink)}
+.about .body p+p{margin-top:16px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+</style>
+<section id="about">
+  <div class="about wrap">
+    <div class="ph"><img src="img/about.jpg" alt="Portrait of Lidia Puig" id="aboutimg"></div>
+    <div>
+      <p class="label">About</p>
+      <h2><span class="line"><span class="rv">I’m a designer</span></span></h2>
+      <p class="lead">interested in how visual communication can shape the way we understand stories, people and everyday experiences.</p>
+      <div class="body">
+        <p>My work often begins with observation: an image, a conversation, a detail or a question that stays with me. From there, I explore different formats and visual languages depending on what each project needs, rather than following one fixed style.</p>
+        <p>This portfolio brings together projects that reflect the way I work: with sensitivity, curiosity and a strong interest in the human side of design.</p>
+      </div>
+      <div class="skills" id="skills"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CV -->
+<style>
+#cv{padding-block:clamp(90px,15vh,170px)}
+.cv-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:30px;padding-block:34px;border-top:1px solid var(--line)}
+.cv-row:last-child{border-bottom:1px solid var(--line)}
+.cv-row .profile{font-size:16px;font-weight:400;max-width:42ch;line-height:1.5}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:12px 0}
+.item+.item{border-top:1px dashed var(--line)}
+.item b{display:block;font-weight:500;font-size:15px}
+.item span{color:var(--soft);font-size:15px}
+.item time{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.cv-dl{justify-self:end;display:grid;gap:16px;justify-items:end}
+.dl{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;border:1px solid var(--ink);border-radius:99px;padding:11px 20px;transition:background .3s,color .3s}
+.dl:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:760px){.cv-dl{justify-self:start;justify-items:start}.cv-row{grid-template-columns:1fr;gap:10px}}
+</style>
+<section id="cv" class="wrap">
+  <div class="sec-head"><h2>CV</h2><div class="cv-dl"><p>Graphic and industrial design, editorial practice and AI applied to arts and design.</p><a class="dl" href="cv/Lidia-Puig-CV.pdf" download="Lidia-Puig-CV.pdf" data-dl>Download CV (PDF) <span aria-hidden="true">↓</span></a></div></div>
+  <div class="cv-row"><p class="label">Profile</p><p class="profile">Graphic and industrial design graduate with a strong interest in visual narratives, editorial design and socially engaged projects. I am interested in design as a cultural and human practice, not only as a technical skill.</p></div>
+  <div class="cv-row"><p class="label">Education</p><div id="edu"></div></div>
+  <div class="cv-row"><p class="label">Recognitions</p><div id="rec"></div></div>
+</section>
+
+<!-- CONTACT -->
+<style>
+#contact{background:var(--ink);color:var(--bg);padding-top:clamp(90px,15vh,170px);overflow:hidden}
+#contact .label{color:color-mix(in srgb,var(--bg) 60%,transparent)}
+.cta{font-size:clamp(28px,3.4vw,48px);font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:16px 0 30px}
+.mail{display:inline-flex;align-items:center;gap:16px;font-size:clamp(17px,1.6vw,22px);font-weight:400;border-bottom:1px solid color-mix(in srgb,var(--bg) 40%,transparent);padding-bottom:8px;transition:gap .4s var(--ease)}
+.mail:hover{gap:28px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-top:clamp(80px,14vh,150px);padding:24px 0;border-top:1px solid color-mix(in srgb,var(--bg) 20%,transparent);font-size:14px}
+.foot a{padding:10px 0}
+.copy-btn{font:inherit;font-size:13px;background:none;color:inherit;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:99px;padding:8px 14px;cursor:pointer;margin-left:14px;vertical-align:middle}
+</style>
+<section id="contact" class="wrap">
+  <p class="label">Contact</p>
+  <h2 class="cta"><span class="line"><span class="rv">Let’s make</span></span><span class="line"><span class="rv">something that stays.</span></span></h2>
+  <a class="mail" href="mailto:lidia.puig@me.com">lidia.puig@me.com <span aria-hidden="true">→</span></a><button class="copy-btn" id="copy" type="button">Copy email</button>
+  <div class="foot">
+    <span>© 2026 Lidia Puig — Barcelona</span>
+    <a href="https://www.instagram.com/puig.dsgn" target="_blank" rel="noopener">Instagram — @puig.dsgn</a>
+    <a href="cv/Lidia-Puig-CV.pdf" download="Lidia-Puig-CV.pdf" data-dl>Download CV ↓</a>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</section>
+
+<!-- CASE STUDY OVERLAY -->
+<style>
+#case{position:fixed;inset:0;z-index:80;background:var(--bg);overflow-y:auto;transform:translateY(100%);visibility:hidden;transition:transform .9s var(--ease),visibility 0s .9s;overscroll-behavior:contain}
+#case.open{transform:none;visibility:visible;transition:transform .9s var(--ease)}
+.case-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.case-bar button{font:inherit;font-size:14px;text-transform:uppercase;letter-spacing:.04em;background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:11px 20px;cursor:pointer}
+.case-bar button:hover{background:var(--ink);color:var(--bg)}
+.case-hero{padding:clamp(30px,8vh,90px) var(--pad) 40px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:30px;align-items:end}
+.case-hero h2{font-size:clamp(28px,3.4vw,48px);font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.case-info{display:grid;gap:14px}
+.case-info p{font-size:15px}
+.case-desc{padding:0 var(--pad) 50px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:30px}
+.case-desc p.t{font-size:clamp(16px,1.3vw,18px);font-weight:400;line-height:1.5;max-width:46ch}
+.case-gal{padding:0 var(--pad) 40px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.case-gal figure{grid-column:span 3;margin:0;overflow:hidden;background:var(--tint);align-self:start}
+.case-gal figure.full{grid-column:1/-1}
+.case-gal figure.third{grid-column:span 2;background:none}
+.case-gal figure.narrow{grid-column:1/-1;width:min(100%,720px);justify-self:center;background:none}
+.case-gal img{width:100%;height:auto}
+.slides{grid-column:1/-1;width:min(100%,900px);justify-self:center;position:relative;aspect-ratio:3/2;background:#fff;overflow:hidden;margin:0}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s ease}
+.slides img.on{opacity:1}
+.slides-bar{grid-column:1/-1;width:min(100%,900px);justify-self:center;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:-6px}
+.slides-bar .prog{flex:1;height:1px;background:var(--line);position:relative;overflow:hidden}
+.slides-bar .prog i{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+.slides-bar span{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.case-next{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:50px var(--pad) 70px;border-top:1px solid var(--line);margin:40px var(--pad) 0;cursor:pointer}
+.case-next b{font-size:clamp(20px,2vw,28px);font-weight:500;letter-spacing:-.03em}
+@media(max-width:760px){.case-hero,.case-desc{grid-template-columns:1fr}.case-gal{grid-template-columns:1fr}.case-gal figure{grid-column:1/-1!important}}
+</style>
+<div id="case" role="dialog" aria-modal="true" aria-labelledby="ctitle" data-lenis-prevent>
+  <div class="case-bar"><span class="label" id="cidx"></span><button type="button" id="close">Close ✕</button></div>
+  <div class="case-hero"><h2 id="ctitle"></h2><div class="case-info" id="cinfo"></div></div>
+  <div class="case-desc"><p class="label">About the project</p><p class="t" id="cdesc"></p></div>
+  <div class="case-gal" id="cgal"></div>
+  <div class="case-next" id="cnext"><span class="label">Next project</span><b id="cnextt"></b></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const P=[
+ {id:'vestigis',t:'Vestigis',full:'Vestigis — Editorial design for the representation of memory after loss',k:'Final Degree Project',y:'2026',tags:['Visual Narrative','Creative AI'],s:'A visual exploration of memory, loss and the traces that remain after a traumatic event.',d:'The project takes the form of an editorial publication focused on the losses caused by the DANA floods, approached through a sensitive visual narrative that moves away from conventional media coverage. Using artificial intelligence tools, a photographic archive of a fictional family was created to build a coherent visual memory and shape a story about loss, personal memories, and the emotional bonds that disappear after a catastrophe.',g:['vestigis','vestigis-2','vestigis-3','hero'],c:'s7',ar:'3/2'},
+ {id:'fragments',t:'Fragments of Resistance',k:'University project',y:'2026',tags:['Collage','Art Direction'],s:'An experimental product combining archival imagery, collage and graphic intervention.',d:'This publication is a magazine focused on activism and social movements. It brings together a series of visual collages that explore protest, collective action and political expression across different historical and cultural contexts.',cover:'fragments',g:[],slides:13,c:'s5 push',ar:'3/2'},
+ {id:'planetland',t:'The Planetland Group',full:'The Planetland Group Guidelines',k:'University project',y:'2026',tags:['Branding','Visual Identity'],s:'A visual identity built around landscape, territory and the relationship between people and place.',d:'Planetland is a fictional multidisciplinary design studio created as a conceptual framework for this project. It operates as a narrative device rather than a conventional brand, allowing design to explore ideas related to territory, landscape, and human intervention. Inspired by the beauty and complexity of our planet, Planetland reflects on how visual systems can translate natural forms into structured identities.',cover:'planetland',g:['planetland-3@f','planetland-2@n'],c:'s5',ar:'3/2'},
+ {id:'passport',t:'The Passport',full:'Modern Day Killing Machines: The Passport',k:'University project',y:'2026',tags:['Visual Research','Political Design'],s:'An exploration of the passport as a symbol of identity, freedom and belonging.',d:'This editorial project explores the passport as a political, cultural and symbolic object. Often presented as a neutral document that represents identity, freedom and belonging, the passport is examined here as a tool of control, exclusion and power.',cover:'passport',g:['passport-cover@n','passport-g1@f','passport-g2','passport-g3','passport-g4@n'],c:'s7',ar:'3/2'},
+ {id:'ode',t:'Ode to a Typography',k:'University project',y:'2026',tags:['Typography','Visual Expression'],s:'A typographic composition exploring imperfection and texture as a form of visual rebellion.',d:'This poster was created as an ode to a typeface, exploring its expressive and emotional qualities through a collage-based visual language. The composition is built from scanned materials, including textures, paper fragments and found images, which were cut, layered and reassembled to give the typography a tactile and physical presence.',cover:'ode',g:['ode-poster@n'],c:'s6',ar:'3/2'},
+ {id:'practice',t:'Personal Practice Map',k:'Master’s project',y:'2026',tags:['Visual Research','Practice'],s:'A visual exploration of my creative practice.',d:'This Personal Practice Map is a visual exploration of my creative identity, bringing together the ideas, values and interests that shape my approach to design. Rather than presenting a fixed definition of who I am as a designer, it captures an evolving process of experimentation, reflection and discovery.',cover:'practice',g:['practice-full@f'],c:'s6 push',ar:'3/2'},
+ {id:'decolonizing',t:'Decolonizing Design',k:'University project',y:'2026',tags:['Critical Design','Visual Culture'],s:'An exploration of design beyond Western-centered narratives.',d:'This series of posters was developed as a visual interpretation of a theoretical text addressing the Anglo-centric gaze in design. The project examines how dominant design narratives have historically been shaped by Western ways of seeing, knowing and representing the world.',cover:'decolonizing',g:['decolonizing@f','decol-p1@t','decol-p2@t','decol-p3@t','decolonizing-cards@f'],c:'s7',ar:'3/2'},
+ {id:'se7en',t:'Se7en Fanzine',k:'University project',y:'2024',tags:['Fanzine','Cinema'],s:'A fanzine exploring obsession, violence and moral decay through the visual language of Se7en.',d:'This editorial project is a visual reinterpretation of David Fincher’s film Se7en, designed as an experimental zine. My goal was to explore the film’s dark and gritty atmosphere through unconventional design techniques.',cover:'se7en',g:['se7en-2@f','se7en-1','se7en-3'],c:'s5 push',ar:'3/2'},
+ {id:'stamps',t:'Poster Stamp Collection',k:'University project',y:'2024',tags:['Graphic Design','Experimental'],s:'A series exploring contrast, repetition and fragmented imagery.',d:'This project is a collection of six Poster Stamps, each designed as a visual experiment exploring texture, layering, and distortion.',cover:'stamps',g:['stamps-sheet@f'],c:'o1',ar:'3/2'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* render */
+$('#grid').innerHTML=P.map(p=>`<article class="card ${p.c}" data-open="${p.id}" data-cursor tabindex="0" role="button" aria-label="Open ${esc(p.t)}">
+ <div class="m" style="--ar:${p.ar}"><img src="img/${p.cover||p.g[0]}.jpg" alt="${esc(p.t)}" loading="lazy"></div>
+ <div class="cap"><div><h3>${esc(p.t)}</h3><p class="d">${esc(p.s)}</p><div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div><span class="y">${p.y}</span></div></article>`).join('');
+$('#count').textContent='('+P.length+')';
+$('#skills').innerHTML=['Editorial design','Visual narrative','Creative AI','Collage','Art direction','Branding','Typography'].map(t=>`<span class="tag">${t}</span>`).join('');
+const EDU=[['Master’s Degree in Artificial Intelligence Applied for Arts and Design','Elisava','2026 – 2027'],['Bachelor’s Degree in Graphic and Industrial Design','University of Barcelona (UB)','2022 – 2026'],['Exchange Programme (Erasmus)','HKU – University of the Arts Utrecht','2025 – 2026'],['Guelph Collegiate Vocational Institute','4th of ESO in Canada','2019 – 2020']];
+const REC=[['Bachelor’s Thesis — Grade 9/10','Final Degree Project, Vestigis.','2026'],['Selected Artist — “Sense Títol” Exhibition','Exhibition organised by the Faculty of Fine Arts showcasing outstanding Final Degree Projects.','2026']];
+const rows=a=>a.map(r=>`<div class="item"><div><b>${r[0]}</b><span>${r[1]}</span></div><time>${r[2]}</time></div>`).join('');
+$('#edu').innerHTML=rows(EDU);$('#rec').innerHTML=rows(REC);
+const mqItem='<span>Design as a form of <b>listening</b> —</span>';
+$('#mq').innerHTML=mqItem.repeat(8);
+
+/* split hello + statement */
+const hel=$('#hello');hel.innerHTML=[...'hello!'].map(c=>`<span class="ch" aria-hidden="true"><span>${c}</span></span>`).join('');
+const st=$('#stmt');st.innerHTML=st.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+
+/* clock */
+const tick=()=>{try{$('#clock').textContent='Barcelona — '+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(e){}};tick();setInterval(tick,20000);
+
+/* cv download: platform save when available, plain link otherwise */
+let dlNs=null;try{window.claude?.use?.('downloads').then(n=>{dlNs=n}).catch(()=>{})}catch(e){}
+$$('[data-dl]').forEach(a=>a.addEventListener('click',async e=>{if(!dlNs)return;e.preventDefault();
+ try{const b=await (await fetch(a.getAttribute('href'))).blob();await dlNs.save({filename:'Lidia-Puig-CV.pdf',data:b})}catch(err){if(err&&err.code&&err.code!=='declined')location.href=a.getAttribute('href')}}));
+/* copy */
+$('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('lidia.puig@me.com');e.target.textContent='Copied ✓'}catch(err){e.target.textContent='lidia.puig@me.com'}setTimeout(()=>e.target.textContent='Copy email',2200)});
+
+/* case study */
+const box=$('#case');let cur=-1,lenis=null,slideT=0;
+const DUR=1600;
+function startSlides(n){let i=0;const ims=$$('#sl img'),c=$('#slc'),bar=$('#slp');
+ ims.forEach(im=>im.loading='eager');
+ const fill=()=>{bar.style.transition='none';bar.style.transform='scaleX(0)';bar.offsetWidth;bar.style.transition=`transform ${DUR}ms linear`;bar.style.transform='scaleX(1)'};
+ fill();slideT=setInterval(()=>{ims[i].classList.remove('on');i=(i+1)%n;ims[i].classList.add('on');c.textContent=String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');fill()},DUR)}
+function openCase(id,push=true){
+ const i=P.findIndex(p=>p.id===id);if(i<0)return;cur=i;const p=P[i],n=P[(i+1)%P.length];
+ $('#cidx').textContent=String(i+1).padStart(2,'0')+' / '+String(P.length).padStart(2,'0');
+ $('#ctitle').textContent=p.full||p.t;
+ $('#cinfo').innerHTML=`<p><span class="label">Type</span><br>${esc(p.k)}</p><p><span class="label">Year</span><br>${p.y}</p><div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`;
+ $('#cdesc').textContent=p.d;
+ clearInterval(slideT);
+ const sl=p.slides?`<figure class="slides" id="sl">${Array.from({length:p.slides},(_,k)=>`<img src="img/${p.id}-s${String(k+1).padStart(2,'0')}.jpg" alt="${esc(p.t)}, spread ${k+1}"${k?' loading="lazy"':''} class="${k?'':'on'}">`).join('')}</figure><div class="slides-bar"><span id="slc">01 / ${String(p.slides).padStart(2,'0')}</span><div class="prog"><i id="slp"></i></div></div>`:'';
+ $('#cgal').innerHTML=sl+p.g.map((g,k)=>{const suf=p.g.some(x=>x.includes('@')),m=(g.match(/@(\w)$/)||[])[1];g=g.replace(/@\w$/,'');const cls=suf?(m==='n'?'narrow':m==='f'?'full':m==='t'?'third':''):((k===0||p.g.length===1||(p.g.length-1)%2===1&&k===p.g.length-1)?'full':'');return `<figure class="${cls}"><img src="img/${g}.jpg" alt="${esc(p.t)}, image ${k+1}" loading="lazy"></figure>`}).join('');
+ if(p.slides)startSlides(p.slides);
+ $('#cnextt').textContent=n.t+' →';$('#cnext').dataset.next=n.id;
+ box.scrollTop=0;box.classList.add('open');lenis&&lenis.stop();document.documentElement.style.overflow='hidden';
+ if(push)history.replaceState(null,'','#'+id);
+ if(window.gsap)gsap.fromTo('#case .case-hero h2,#case .case-info,#case .case-desc,#case figure',{y:40,opacity:0},{y:0,opacity:1,duration:1,stagger:.07,ease:'power3.out',delay:.35});
+}
+function closeCase(){clearInterval(slideT);box.classList.remove('open');lenis&&lenis.start();document.documentElement.style.overflow='';history.replaceState(null,'',location.pathname+location.search)}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){openCase(o.dataset.open)}});
+document.addEventListener('keydown',e=>{const o=e.target.closest&&e.target.closest('[data-open]');if(o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openCase(o.dataset.open)}if(e.key==='Escape'&&box.classList.contains('open'))closeCase()});
+$('#close').addEventListener('click',closeCase);
+$('#cnext').addEventListener('click',()=>openCase($('#cnext').dataset.next));
+const fromHash=()=>{const h=location.hash.slice(1);if(P.some(p=>p.id===h))openCase(h,false)};
+addEventListener('hashchange',fromHash);
+
+/* cursor */
+const cu=$('#cur');let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;cu.style.opacity=1});
+(function loop(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cu.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();
+
+/* header hide on scroll */
+let lastY=0;const hdr=$('#hdr');
+addEventListener('scroll',()=>{const y=scrollY;hdr.classList.toggle('solid',y>40);hdr.classList.toggle('hide',y>lastY&&y>300);lastY=y;
+ const secs=['work','about','cv','contact'];let on='';for(const s of secs){const el=document.getElementById(s);if(el.getBoundingClientRect().top<innerHeight*.4)on=s}$$('header nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+on))},{passive:true});
+
+/* loader: real image progress */
+const imgs=$$('img').filter(i=>i.loading!=='lazy');let done=0;
+const prog=()=>{done++;const v=Math.round(done/imgs.length*100);$('#lbar').style.transform=`scaleX(${v/100})`;$('#lnum').textContent=v+'%'};
+const loaded=Promise.all(imgs.map(i=>i.complete?(prog(),1):new Promise(r=>{i.addEventListener('load',()=>{prog();r()},{once:true});i.addEventListener('error',()=>{prog();r()},{once:true})})));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if(!window.gsap||reduce){
+ document.documentElement.classList.add('no-anim');$('#loader').remove();$$('.w').forEach(w=>w.style.opacity=1);
+ let x=0;const tr=$('#mq');if(!reduce)(function m(){x-=.6;if(-x>tr.scrollWidth/2)x=0;tr.style.transform=`translateX(${x}px)`;requestAnimationFrame(m)})();
+ fromHash();
+}else{
+ gsap.registerPlugin(ScrollTrigger);
+ if(window.Lenis){lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');const t=h==='#top'?0:document.querySelector(h);if(t!==null){e.preventDefault();lenis.scrollTo(t,{offset:h==='#top'?0:-70,duration:1.4})}}))}
+
+ gsap.set('.hello .ch>span',{yPercent:110});
+ gsap.set('#heroimg',{opacity:0,filter:'blur(18px)'});
+ gsap.set('.hero-foot > *',{y:24,opacity:0});
+ gsap.set('header',{y:-30,opacity:0});
+
+ Promise.race([loaded,new Promise(r=>setTimeout(r,4000))]).then(()=>{
+  const tl=gsap.timeline({defaults:{ease:'expo.out'}});
+  tl.to('#loader .in',{opacity:0,y:-10,duration:.5,ease:'power2.in'},'+=.15')
+    .to('#loader',{yPercent:-100,duration:1.1,ease:'expo.inOut'})
+    .set('#loader',{display:'none'})
+    .to('#heroimg',{opacity:1,filter:'blur(0px)',duration:2,ease:'power2.out'},'-=.5')
+    .to('.hello .ch>span',{yPercent:0,duration:1.4,stagger:.06},'-=1.1')
+    .to('.hero-foot > *',{y:0,opacity:1,duration:1,stagger:.08},'-=1.1')
+    .to('header',{y:0,opacity:1,duration:1},'<')
+    .add(fromHash);
+ });
+
+ /* hero parallax on scroll */
+ gsap.to('#heroimg',{yPercent:12,ease:'none',scrollTrigger:{trigger:'#top',start:'top top',end:'bottom top',scrub:true}});
+ gsap.to('.hello',{yPercent:-30,opacity:0,ease:'none',scrollTrigger:{trigger:'#top',start:'top top',end:'bottom 20%',scrub:true}});
+
+ /* marquee driven by scroll velocity */
+ const tr=$('#mq');let mx2=0,dir=-1,boost=0;
+ ScrollTrigger.create({onUpdate:s=>{boost=Math.min(Math.abs(s.getVelocity())/120,14);dir=s.direction>0?-1:1}});
+ gsap.ticker.add(()=>{mx2+=dir*(0.7+boost);boost*=.92;const w=tr.scrollWidth/2;if(mx2<=-w)mx2+=w;if(mx2>0)mx2-=w;gsap.set(tr,{x:mx2,skewX:dir*-boost*.5})});
+
+ /* statement word reveal */
+ const ws=$$('.w');
+ ScrollTrigger.create({trigger:'#stmt',start:'top 80%',end:'bottom 45%',scrub:true,onUpdate:s=>{const n=Math.round(s.progress*ws.length);ws.forEach((w,i)=>w.style.opacity=i<n?1:.14)}});
+
+ /* line reveals */
+ $$('.rv').forEach(el=>{gsap.from(el,{yPercent:110,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 92%'}})});
+ gsap.set('.line',{display:'block'});
+
+ /* featured: clip + parallax */
+ const appear=(el,trig)=>gsap.fromTo(el,{opacity:0,filter:'blur(14px)'},{opacity:1,filter:'blur(0px)',duration:1.6,ease:'power2.out',clearProps:'filter',scrollTrigger:{trigger:trig||el,start:'top 88%',once:true}});
+ appear('.feat-media');
+
+ /* cards */
+ $$('.card').forEach(c=>{
+  const m=c.querySelector('.m'),cap=c.querySelector('.cap');
+  appear(m,c);
+  gsap.from(cap,{y:20,opacity:0,duration:1,ease:'power3.out',delay:.3,scrollTrigger:{trigger:c,start:'top 88%',once:true}});
+ });
+
+ /* about photo */
+ gsap.fromTo('.about .ph',{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1.6,ease:'expo.inOut',scrollTrigger:{trigger:'.about',start:'top 75%'}});
+ gsap.fromTo('#aboutimg',{yPercent:-12},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.about',start:'top bottom',end:'bottom top',scrub:true}});
+
+ /* cv rows */
+ $$('.item,.cv-row .profile').forEach(el=>gsap.from(el,{y:24,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%'}}));
+ addEventListener('load',()=>ScrollTrigger.refresh());
+}
+}
+</script>
+</body>
+</html>
