@@ -84,7 +84,7 @@ header .clock{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums
 .scroll-cue i{width:1px;height:34px;background:rgba(255,255,255,.35);position:relative;overflow:hidden}
 .scroll-cue i::after{content:"";position:absolute;inset:0;background:#fff;animation:drip 2s var(--ease) infinite}
 @keyframes drip{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
-@media(max-width:760px){#top{height:78svh;margin-top:72px}#top .bg img{object-position:30% 50%}.scroll-cue{display:none}}
+@media(max-width:760px){#top{height:76svh;margin-top:76px}#top .bg img{object-position:28% 50%}.hello{font-size:29vw;letter-spacing:-.04em}.scroll-cue{display:none}.hero-foot .s{font-size:14px}}
 </style>
 <section id="top">
   <div class="bg"><img src="img/hero.jpg" alt="Vestigis, hand-bound book spine" id="heroimg"></div>
@@ -106,7 +106,7 @@ header .clock{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums
 
 <!-- STATEMENT -->
 <style>
-.statement{padding:clamp(70px,12vh,130px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:30px}
+.statement{padding-block:clamp(70px,12vh,130px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:30px}
 .statement p.txt{font-size:clamp(19px,1.8vw,26px);line-height:1.45;font-weight:300;max-width:40ch}
 .statement .w{opacity:.14;transition:opacity .2s}
 @media(max-width:760px){.statement{grid-template-columns:1fr}}
@@ -275,7 +275,7 @@ header .clock{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums
 .slides-bar span{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
 .case-next{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:50px var(--pad) 70px;border-top:1px solid var(--line);margin:40px var(--pad) 0;cursor:pointer}
 .case-next b{font-size:clamp(20px,2vw,28px);font-weight:500;letter-spacing:-.03em}
-@media(max-width:760px){.case-hero,.case-desc{grid-template-columns:1fr}.case-gal{grid-template-columns:1fr}.case-gal figure{grid-column:1/-1!important}}
+@media(max-width:760px){.case-hero{padding-top:20px;gap:20px}.case-desc{padding-bottom:30px;gap:10px}.case-next{margin-top:20px;padding:30px 0 40px}.case-bar{padding:12px var(--pad)}.case-hero,.case-desc{grid-template-columns:1fr}.case-gal{grid-template-columns:1fr}.case-gal figure{grid-column:1/-1!important}}
 </style>
 <div id="case" role="dialog" aria-modal="true" aria-labelledby="ctitle" data-lenis-prevent>
   <div class="case-bar"><span class="label" id="cidx"></span><button type="button" id="close">Close ✕</button></div>
@@ -285,6 +285,10 @@ header .clock{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums
   <div class="case-next" id="cnext"><span class="label">Next project</span><b id="cnextt"></b></div>
 </div>
 
+<style>
+@media(max-width:760px){body .statement{padding-block:56px;gap:14px}body .feat{padding-bottom:64px}body #work{padding-bottom:64px}body #about,#cv{padding-block:64px}body #contact{padding-top:64px}body .sec-head{margin-bottom:32px;gap:14px}body .grid{row-gap:48px}body .card .cap{margin-top:12px}body .about{gap:28px}body .about .ph{aspect-ratio:4/5}body .cv-row{padding-block:22px}body .foot{flex-direction:column;gap:4px;margin-top:56px}body .cta{margin-bottom:24px}body .marquee{padding:14px 0}body .feat-head{margin-bottom:18px}body .copy-btn{display:block;margin:16px 0 0}body .mail{font-size:17px}}
+.card .cap>div{flex:1;min-width:0}
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -383,6 +387,8 @@ if(!window.gsap||reduce){
  fromHash();
 }else{
  gsap.registerPlugin(ScrollTrigger);
+ const mob=matchMedia('(max-width:760px)').matches;
+ ScrollTrigger.config({ignoreMobileResize:true});
  if(window.Lenis){lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
   $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');const t=h==='#top'?0:document.querySelector(h);if(t!==null){e.preventDefault();lenis.scrollTo(t,{offset:h==='#top'?0:-70,duration:1.4})}}))}
 
@@ -409,8 +415,8 @@ if(!window.gsap||reduce){
 
  /* marquee driven by scroll velocity */
  const tr=$('#mq');let mx2=0,dir=-1,boost=0;
- ScrollTrigger.create({onUpdate:s=>{boost=Math.min(Math.abs(s.getVelocity())/120,14);dir=s.direction>0?-1:1}});
- gsap.ticker.add(()=>{mx2+=dir*(0.7+boost);boost*=.92;const w=tr.scrollWidth/2;if(mx2<=-w)mx2+=w;if(mx2>0)mx2-=w;gsap.set(tr,{x:mx2,skewX:dir*-boost*.5})});
+ ScrollTrigger.create({onUpdate:s=>{boost=Math.min(Math.abs(s.getVelocity())/120,mob?4:14);dir=s.direction>0?-1:1}});
+ gsap.ticker.add(()=>{mx2+=dir*(0.7+boost);boost*=.92;const w=tr.scrollWidth/2;if(mx2<=-w)mx2+=w;if(mx2>0)mx2-=w;gsap.set(tr,{x:mx2,skewX:mob?0:dir*-boost*.5})});
 
  /* statement word reveal */
  const ws=$$('.w');
@@ -421,7 +427,7 @@ if(!window.gsap||reduce){
  gsap.set('.line',{display:'block'});
 
  /* featured: clip + parallax */
- const appear=(el,trig)=>gsap.fromTo(el,{opacity:0,filter:'blur(14px)'},{opacity:1,filter:'blur(0px)',duration:1.6,ease:'power2.out',clearProps:'filter',scrollTrigger:{trigger:trig||el,start:'top 88%',once:true}});
+ const appear=(el,trig)=>gsap.fromTo(el,{opacity:0,filter:mob?'blur(6px)':'blur(14px)'},{opacity:1,filter:'blur(0px)',duration:mob?1.1:1.6,ease:'power2.out',clearProps:'filter',scrollTrigger:{trigger:trig||el,start:mob?'top 94%':'top 88%',once:true}});
  appear('.feat-media');
 
  /* cards */
